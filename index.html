@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكتبة حسين أيمن محمد</title>
+<meta name="description" content="كل تطبيقات وكتب أ. حسين أيمن محمد في مكان واحد — تطبيقات تعمل بدون إنترنت، وكتب صوتية ومقروءة.">
+<meta name="theme-color" content="#12333A">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hussein-zad.github.io/library/">
+<meta property="og:title" content="مكتبة حسين أيمن محمد">
+<meta property="og:description" content="كل التطبيقات والكتب الصوتية والمقروءة في مكان واحد.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F1E7; --card:#FFFDF8; --ink:#1B1A17; --ink-2:#57524A; --ink-3:#8B8478;
+    --gold:#A9814A; --gold-2:#D9BF88; --teal:#12333A; --line:rgba(27,26,23,.10);
+    --sh:0 6px 18px rgba(62,44,18,.07);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.7;
+    font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 0}
+
+  /* ---------- head ---------- */
+  .head{
+    background:linear-gradient(180deg,#12333A 0%,#0E2A30 100%);
+    color:#fff; text-align:center; padding:38px 20px 34px;
+    border-bottom:2px solid rgba(201,162,39,.55);
+  }
+  .head .rule{width:46px;height:2px;background:var(--gold-2);margin:0 auto 18px;opacity:.85}
+  .head .name{font-family:'Amiri',serif;font-size:27px;font-weight:700;letter-spacing:.2px}
+  .head .role{font-size:14.5px;color:rgba(255,255,255,.70);margin-top:6px}
+  .head .intro{
+    max-width:520px;margin:20px auto 0;font-size:16px;line-height:1.95;
+    color:rgba(255,255,255,.90);
+  }
+  .head .intro b{font-weight:500;color:#fff}
+
+  /* ---------- sections ---------- */
+  .sec-h{display:flex;align-items:center;gap:12px;margin:32px 0 14px}
+  .sec-h h2{font-family:'Amiri',serif;font-size:22px;font-weight:700;color:var(--teal);white-space:nowrap}
+  .sec-h i{flex:1;height:1px;background:linear-gradient(to left,rgba(169,129,74,.50),rgba(169,129,74,0))}
+  .sec-note{font-size:14px;color:var(--ink-3);margin:-6px 0 14px}
+
+  /* ---------- app cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+  .card{
+    display:block;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:14px 16px 12px;box-shadow:var(--sh);
+    transition:transform .15s ease,border-color .15s ease;
+  }
+  .card:active{transform:scale(.99)}
+  @media(hover:hover){.card:hover{transform:translateY(-2px);border-color:rgba(169,129,74,.45)}}
+  .card .nm{display:block;font-family:'Amiri',serif;font-size:20px;font-weight:700;color:var(--teal);line-height:1.45}
+  .card .ln{display:block;font-size:14.5px;color:var(--ink-2);line-height:1.8;margin-top:3px}
+  .card .go{display:block;font-size:13px;color:var(--gold);margin-top:8px}
+  .card .go::after{content:' ←'}
+
+  /* ---------- rows (audio / books) ---------- */
+  .rows{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+  .row{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(27,26,23,.07)}
+  .row:last-child{border-bottom:0}
+  .row .txt{flex:1;min-width:0}
+  .row .nm{font-family:'Amiri',serif;font-size:18.5px;font-weight:700;color:var(--teal);line-height:1.5}
+  .row .ln{font-size:14.5px;color:var(--ink-2);line-height:1.75;margin-top:3px}
+  .row .acts{display:flex;gap:6px;flex-shrink:0;padding-top:3px}
+  .row .acts a{
+    font-size:13px;color:var(--teal);border:1px solid rgba(18,51,58,.22);
+    background:rgba(18,51,58,.04);border-radius:999px;padding:5px 12px;white-space:nowrap;
+    line-height:1.5;
+  }
+  .row .acts a:active{background:rgba(18,51,58,.10)}
+
+  /* ---------- foot ---------- */
+  .foot{
+    margin-top:44px;border-top:1px solid rgba(27,26,23,.10);
+    padding:26px 20px 40px;text-align:center;color:var(--ink-2);font-size:15px;
+  }
+  .foot .ask{color:var(--ink-3);font-size:13.5px;letter-spacing:.3px}
+  .foot .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0 18px}
+  .foot .links a{
+    display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(169,129,74,.35);
+    border-radius:999px;padding:9px 16px;color:var(--teal);font-size:14.5px;background:rgba(255,255,255,.5);
+  }
+  .foot .links a:active{background:rgba(169,129,74,.12)}
+  .foot .small{font-size:12.5px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="rule"></div>
+  <div class="name">أ. حسين أيمن محمد</div>
+  <div class="role">أخصائي نفسي إكلينيكي</div>
+  <p class="intro">
+    أنا حسين أيمن محمد. جمعت هنا كل اللي عملته في مكان واحد:
+    تطبيقات تفتحها من الموبايل، وكتب تسمعها، وكتب تقراها.
+    <b>كلها بتشتغل من غير إنترنت</b> بعد أول مرة، ومن غير تسجيل ولا بيانات.
+  </p>
+</header>
+
+<div class="wrap">
+
+  <div class="sec-h"><h2>التطبيقات</h2><i></i></div>
+  <div class="grid">
+
+    <a class="card" href="https://hussein-zad.github.io/hussein-rakkez/">
+      <span class="nm">ركّز</span>
+      <span class="ln">لتشتت الانتباه وفرط الحركة: مهام صغيرة، مؤقت تركيز، وبرنامج ٣٠ يوم.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/hussein-etzan/">
+      <span class="nm">اتزان</span>
+      <span class="ln">متابعة المزاج والنوم والطاقة كل يوم، برسوم بتوريك الاتجاه قبل ما يتكبّر.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/hussein-panic/">
+      <span class="nm">علاج نوبة الهلع</span>
+      <span class="ln">برنامج ٥٦ يوم بالعلاج المعرفي السلوكي، وفيه شاشة طوارئ تفتحها وقت النوبة.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/hussein-sakina/">
+      <span class="nm">سكينة للتعافي</span>
+      <span class="ln">برنامج تعافٍ يومي، ومكتبة ١٧ كتاب في التعافي والإدمان والصحة النفسية.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/hussein-english/">
+      <span class="nm">مدرّس الإنجليزي</span>
+      <span class="ln">إنجليزي من A2 لـ C2 مع الأستاذ يوسف: مسار عام ومسار نفسي، شرح بالعربي وتدريب نطق.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/hussein-natq-alsaa/">
+      <span class="nm">نطق الساعة</span>
+      <span class="ln">بيقوله الوقت بالكلام بدل ما تبص في الشاشة.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/hussein-mohadarat/">
+      <span class="nm">محاضراتي</span>
+      <span class="ln">محاضرات دبلوم علم النفس الإكلينيكي نص وصوت، وبيحفظلك مكانك في الصوت.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/hussein-psy/">
+      <span class="nm">تطبيق العلاج النفسي</span>
+      <span class="ln">ملخص ٢٦ درس، وست محاضرات صوتية ٧٩ دقيقة، ومحاضرة ملخص نص ساعة.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/hussein-childdisorders/">
+      <span class="nm">اضطرابات الأطفال والمراهقين</span>
+      <span class="ln">ملخص ٤٦ درس، ومحاضرة ٤٢ دقيقة، وكتاب د. عبدالله عسكر ١٤٠ صفحة جوّه التطبيق.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/hussein-kotobi/">
+      <span class="nm">كتبي صوتية</span>
+      <span class="ln">كتبي التلاتة مسموعة بصوت مصري واضح: ٦١ فصل، ساعتين و٤٨ دقيقة.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/hussein-books/">
+      <span class="nm">كتب حسين</span>
+      <span class="ln">كتبي التلاتة مقروءة من الموبايل، صفحة صفحة، وتكبّر بإيدك.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/">
+      <span class="nm">زَاد</span>
+      <span class="ln">رحلة تزكية النفس في ٣٠ يوم: أذكار وسبحة وورد يومي، ومكتبة إسلامية بـ١٠ كتب.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/baqara/">
+      <span class="nm">سورة البقرة</span>
+      <span class="ln">مصحف التهجد، وتفسير النابلسي، وأسرار سورة البقرة، وبلانر حفظ.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+    <a class="card" href="https://hussein-zad.github.io/adhkar/">
+      <span class="nm">كتب الأدعية والأذكار</span>
+      <span class="ln">١٠ كتب في الأدعية والأذكار، بقارئ بيعرض الصفحات زي المطبوع.</span>
+      <span class="go">افتح التطبيق</span>
+    </a>
+
+  </div>
+
+  <div class="sec-h"><h2>الكتب الصوتية</h2><i></i></div>
+  <div class="rows">
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">كتبي التلاتة مسموعة</div>
+        <div class="ln">«كيف تنمي عقلك من منظور نفسي» ٣٠ فصل، و«خواطر ورسائل نفسية» ١٦ فصل، و«دراسة حول ظاهرة الطلاق» ١٥ فصل.</div>
+      </div>
+      <div class="acts"><a href="https://hussein-zad.github.io/hussein-kotobi/">اسمع</a></div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">محاضرات دبلوم علم النفس الإكلينيكي</div>
+        <div class="ln">المحاضرات صوت، ومعاها النص والمصطلحات وأسئلة الامتحان.</div>
+      </div>
+      <div class="acts"><a href="https://hussein-zad.github.io/hussein-mohadarat/">اسمع</a></div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">محاضرات العلاج النفسي</div>
+        <div class="ln">ست محاضرات، ٧٩ دقيقة شرح بالمصري لكل فصل، ومحاضرة ملخص ٣٠ دقيقة للمنهج كله.</div>
+      </div>
+      <div class="acts"><a href="https://hussein-zad.github.io/hussein-psy/">اسمع</a></div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">شرح كتاب اضطرابات الأطفال</div>
+        <div class="ln">سبع محاضرات، حوالي ساعتين، شرح فصل فصل لكتاب د. عبدالله عسكر، ومحاضرة ٤٢ دقيقة للملخص.</div>
+      </div>
+      <div class="acts"><a href="https://hussein-zad.github.io/hussein-childdisorders/">اسمع</a></div>
+    </div>
+
+  </div>
+
+  <div class="sec-h"><h2>الكتب المقروءة</h2><i></i></div>
+  <div class="rows">
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">كيف تنمي عقلك من منظور نفسي</div>
+        <div class="ln">٤٢ صفحة تقراها، و٣٠ فصل تسمعها.</div>
+      </div>
+      <div class="acts">
+        <a href="https://hussein-zad.github.io/hussein-books/">اقرا</a>
+        <a href="https://hussein-zad.github.io/hussein-kotobi/">اسمع</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">خواطر ورسائل نفسية</div>
+        <div class="ln">٢٣ صفحة تقراها، و١٦ فصل تسمعها.</div>
+      </div>
+      <div class="acts">
+        <a href="https://hussein-zad.github.io/hussein-books/">اقرا</a>
+        <a href="https://hussein-zad.github.io/hussein-kotobi/">اسمع</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">دراسة حول ظاهرة الطلاق في المجتمع المصري</div>
+        <div class="ln">١٤ صفحة تقراها، و١٥ فصل تسمعها.</div>
+      </div>
+      <div class="acts">
+        <a href="https://hussein-zad.github.io/hussein-books/">اقرا</a>
+        <a href="https://hussein-zad.github.io/hussein-kotobi/">اسمع</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">مكتبة سكينة</div>
+        <div class="ln">١٧ كتاب في التعافي والإدمان والصحة النفسية، تقراها من جوّه التطبيق.</div>
+      </div>
+      <div class="acts"><a href="https://hussein-zad.github.io/hussein-sakina/">اقرا</a></div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">المكتبة الإسلامية في زَاد</div>
+        <div class="ln">١٠ كتب إسلامية تقراها من جوّه التطبيق.</div>
+      </div>
+      <div class="acts"><a href="https://hussein-zad.github.io/">اقرا</a></div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">كتب الأدعية والأذكار</div>
+        <div class="ln">١٠ كتب في الأدعية والأذكار، بقارئ بيعرض الصفحات زي المطبوع.</div>
+      </div>
+      <div class="acts"><a href="https://hussein-zad.github.io/adhkar/">اقرا</a></div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">سورة البقرة وتفسيرها</div>
+        <div class="ln">مصحف التهجد، وتفسير النابلسي (١٣٧١ صفحة)، وأسرار سورة البقرة، وبلانر حفظ.</div>
+      </div>
+      <div class="acts"><a href="https://hussein-zad.github.io/baqara/">اقرا</a></div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <div class="nm">كتاب د. عبدالله عسكر — اضطرابات الأطفال والمراهقين</div>
+        <div class="ln">١٤٠ صفحة جوّه التطبيق، ومعاها شرح صوتي لكل فصل.</div>
+      </div>
+      <div class="acts"><a href="https://hussein-zad.github.io/hussein-childdisorders/">اقرا</a></div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer class="foot">
+  <div class="ask">لو عندك سؤال أو ملاحظة، كلمني</div>
+  <div class="links">
+    <a href="https://wa.me/201159820489">واتساب<span dir="ltr">0115 982 0489</span></a>
+    <a href="https://www.youtube.com/@husseinaymanmohamed9601">يوتيوب<span dir="ltr">@husseinaymanmohamed9601</span></a>
+  </div>
+  <div class="small">أ. حسين أيمن محمد · أخصائي نفسي إكلينيكي · ٢٠٢٦</div>
+</footer>
+
+</body>
+</html>
